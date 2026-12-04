@@ -1,0 +1,57 @@
+# calculator
+
+import tkinter as tk
+
+# create the main window
+root = tk.Tk()
+root.title("Axel's calculator")
+root.geometry("400x300")
+
+#function for addition
+def add():
+    a = float(entry1.get())
+    b = float(entry2.get())
+    result.config(text="Result: " + str(a + b))
+
+#function for subtraction
+def subtract():
+    a = float(entry1.get())
+    b = float(entry2.get())
+    result.config(text="Result: " + str(a - b))
+
+#function fpr multiplication
+def multiply():
+    a = float(entry1.get())
+    b = float(entry2.get())
+    result.config(text="Result: " + str(a * b))
+
+#function for addition
+def divide():
+    a = float(entry1.get())
+    b = float(entry2.get())
+
+    if b == 0:
+        result.config(text="Cannot divide by zero ")
+    else:
+        result.config(text="Result: " + str(a / b))
+
+
+# heading
+tk.label(root, text="Axel Calculator", font=("Arial", 20)).pack(pady=10)
+
+# First number
+tk.label(root, text="Enter first number: ").pack()
+entry1 = tk.Entry(root)
+entry1.pack(pady=5)
+
+# Second number
+tk.label(root, text = "Enter second number: ").pack()
+entry2 = tk.Entry(root)
+entry2.pack(pady=5)
+
+# Create a frame for buttons
+frame = tk.Frame(root)
+frame.pack(pady=15)
+
+
+#Axel please debug the code. (line 20) result variable. 
