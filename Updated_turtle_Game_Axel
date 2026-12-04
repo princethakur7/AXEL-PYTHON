@@ -1,0 +1,212 @@
+
+import turtle
+import random
+import time
+
+# ---------------- SCREEN SETUP ----------------
+
+screen = turtle.Screen()
+screen.setup(1000, 650)
+screen.bgcolor("#b8e6ff")
+screen.title("🐢 TURTLE GRAND PRIX 🏁")
+screen.tracer(0)
+
+# ---------------- TITLE ----------------
+
+title = turtle.Turtle()
+title.hideturtle()
+title.penup()
+title.goto(0, 265)
+title.color("#123456")
+title.write(
+    "TURTLE GRAND PRIX",
+    align="center",
+    font=("Arial", 28, "bold")
+)
+
+subtitle = turtle.Turtle()
+subtitle.hideturtle()
+subtitle.penup()
+subtitle.goto(0, 230)
+subtitle.color("#444444")
+subtitle.write(
+    "READY... SET... RACE!",
+    align="center",
+    font=("Arial", 14, "bold")
+)
+
+# ---------------- DRAW RACE TRACK ----------------
+
+track = turtle.Turtle()
+track.speed(0)
+track.hideturtle()
+track.penup()
+
+# Track background
+track.goto(-400, 190)
+track.color("#444444")
+track.begin_fill()
+
+for _ in range(2):
+    track.forward(800)
+    track.right(90)
+    track.forward(400)
+    track.right(90)
+
+track.end_fill()
+
+# Lane markings
+lane_y = [140, 40, -60, -160]
+
+for y in lane_y:
+    track.goto(-400, y - 30)
+    track.color("white")
+    track.pendown()
+    track.setheading(0)
+    track.forward(800)
+    track.penup()
+
+# Starting line
+track.goto(-350, 190)
+track.color("#00ff00")
+track.pensize(5)
+track.setheading(-90)
+track.pendown()
+track.forward(400)
+track.penup()
+
+# Starting label
+track.goto(-350, 205)
+track.color("#00aa00")
+track.write("START", align="center",
+            font=("Arial", 12, "bold"))
+
+# Finish line
+track.goto(330, 190)
+track.color("white")
+track.pensize(3)
+track.setheading(-90)
+track.pendown()
+track.forward(400)
+track.penup()
+
+# Checkered finish line
+square_size = 20
+
+for row in range(20):
+    for col in range(2):
+        x = 330 + col * square_size
+        y = 190 - row * square_size
+
+        track.goto(x, y)
+        track.color("black" if (row + col) % 2 == 0
+                    else "white")
+        track.begin_fill()
+
+        for _ in range(4):
+            track.forward(square_size)
+            track.right(90)
+
+        track.end_fill()
+
+# Finish label
+track.goto(350, 205)
+track.color("yellow")
+track.write("FINISH", align="center",
+            font=("Arial", 12, "bold"))
+
+# Lane numbers
+for i, y in enumerate(lane_y, 1):
+    track.goto(-385, y + 15)
+    track.color("white")
+    track.write(str(i), font=("Arial", 14, "bold"))
+
+# ---------------- TURTLE PLAYERS ----------------
+
+def createTurtlePlayer(color, startx, starty):
+
+    player = turtle.Turtle()
+
+    player.shape("turtle")
+    player.color(color)
+    player.penup()
+    player.goto(startx, starty)
+    player.setheading(0)
+    player.shapesize(1.7, 1.7)
+
+    return player
+
+
+p1 = createTurtlePlayer("red", -370, 140)
+p2 = createTurtlePlayer("deepskyblue", -370, 40)
+p3 = createTurtlePlayer("orange", -370, -60)
+p4 = createTurtlePlayer("lime", -370, -160)
+
+players = [p1, p2, p3, p4]
+
+colors = ["RED", "BLUE", "ORANGE", "GREEN"]
+
+# ---------------- COUNTDOWN ----------------
+
+countdown = turtle.Turtle()
+countdown.hideturtle()
+countdown.penup()
+countdown.color("yellow")
+
+for number in ["3", "2", "1", "GO!"]:
+
+    countdown.clear()
+    countdown.goto(0, 0)
+    countdown.write(
+        number,
+        align="center",
+        font=("Arial", 45, "bold")
+    )
+
+    screen.update()
+    time.sleep(0.7)
+
+countdown.clear()
+
+# ---------------- START THE RACE ----------------
+
+finishLineX = 330
+winner = None
+
+while winner is None:
+
+    for i, player in enumerate(players):
+
+        # Each turtle moves a random distance
+        distance = random.randint(3, 12)
+
+        player.forward(distance)
+
+        # Check if turtle has crossed finish line
+        if player.xcor() >= finishLineX:
+
+            winner = colors[i]
+            break
+
+    screen.update()
+    time.sleep(0.03)
+
+# ---------------- WINNER ANNOUNCEMENT ----------------
+
+result = turtle.Turtle()
+result.hideturtle()
+result.penup()
+result.goto(0, -245)
+
+result.color("#123456")
+result.write(
+    "🏆 " + winner + " TURTLE WINS THE RACE! 🏆",
+    align="center",
+    font=("Arial", 22, "bold")
+)
+
+screen.update()
+
+turtle.done()
+
+# this game is updated by Axel (my student) 
