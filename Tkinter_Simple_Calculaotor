@@ -1,57 +1,129 @@
-# calculator
+# Calculator
 
 import tkinter as tk
 
-# create the main window
+# Create the main window
 root = tk.Tk()
-root.title("Axel's calculator")
-root.geometry("400x300")
+root.title("Axel's Calculator")
+root.geometry("400x350")
 
-#function for addition
+
+# Function for addition
 def add():
     a = float(entry1.get())
     b = float(entry2.get())
     result.config(text="Result: " + str(a + b))
 
-#function for subtraction
+
+# Function for subtraction
 def subtract():
     a = float(entry1.get())
     b = float(entry2.get())
     result.config(text="Result: " + str(a - b))
 
-#function fpr multiplication
+
+# Function for multiplication
 def multiply():
     a = float(entry1.get())
     b = float(entry2.get())
     result.config(text="Result: " + str(a * b))
 
-#function for addition
+
+# Function for division
 def divide():
     a = float(entry1.get())
     b = float(entry2.get())
 
     if b == 0:
-        result.config(text="Cannot divide by zero ")
+        result.config(text="Cannot divide by zero")
     else:
         result.config(text="Result: " + str(a / b))
 
 
-# heading
-tk.label(root, text="Axel Calculator", font=("Arial", 20)).pack(pady=10)
+# Function to clear the calculator
+def clear():
+    entry1.delete(0, tk.END)
+    entry2.delete(0, tk.END)
+    result.config(text="Result: ")
+
+
+# Heading
+tk.Label(
+    root,
+    text="Axel's Calculator",
+    font=("Arial", 20)
+).pack(pady=10)
+
 
 # First number
-tk.label(root, text="Enter first number: ").pack()
+tk.Label(root, text="Enter first number:").pack()
+
 entry1 = tk.Entry(root)
 entry1.pack(pady=5)
 
+
 # Second number
-tk.label(root, text = "Enter second number: ").pack()
+tk.Label(root, text="Enter second number:").pack()
+
 entry2 = tk.Entry(root)
 entry2.pack(pady=5)
+
 
 # Create a frame for buttons
 frame = tk.Frame(root)
 frame.pack(pady=15)
 
 
-#Axel please debug the code. (line 20) result variable. 
+# Addition button
+tk.Button(
+    frame, text="+", width=5,
+    command=add
+).grid(row=0, column=0, padx=5)
+
+
+# Subtraction button
+tk.Button(
+    frame, text="-", width=5,
+    command=subtract
+).grid(row=0, column=1, padx=5)
+
+
+# Multiplication button
+tk.Button(
+    frame, text="*", width=5,
+    command=multiply
+).grid(row=0, column=2, padx=5)
+
+
+# Division button
+tk.Button(
+    frame, text="/", width=5,
+    command=divide
+).grid(row=0, column=3, padx=5)
+
+
+# Display the result
+result = tk.Label(
+    root,
+    text="Result: ",
+    font=("Arial", 18),
+    fg="green"
+)
+result.pack(pady=10)
+
+
+# Clear button
+tk.Button(
+    root,
+    text="Clear",
+    width=15,
+    command=clear
+).pack(pady=5)
+
+
+# Keep the window running
+root.mainloop()
+
+
+------------------------------------------------------------------------------------------------------
+
