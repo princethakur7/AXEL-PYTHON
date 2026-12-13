@@ -1,0 +1,251 @@
+import tkinter as tk
+
+# --------------------------------
+# 1. Create the main window
+# --------------------------------
+
+root = tk.Tk()
+root.title("iPhone Calculator")
+root.geometry("360x620")
+root.configure(bg="black")
+root.resizable(False, False)
+
+
+# --------------------------------
+# 2. Define colours
+# --------------------------------
+
+BLACK = "#000000"
+DARK_GREY = "#333333"
+LIGHT_GREY = "#5C5C5F"
+ORANGE = "#FF9F0A"
+WHITE = "#FFFFFF"
+
+
+# --------------------------------
+# 3. Calculator variables
+# --------------------------------
+
+display = tk.StringVar(value="0")
+history = tk.StringVar(value="")
+
+first_number = None
+operator = None
+new_number = True
+
+
+# --------------------------------
+# 4. Format the result
+# --------------------------------
+
+def format_number(number):
+    return f"{number:.10g}"
+
+
+# --------------------------------
+# 5. Perform mathematical operation
+# --------------------------------
+
+def calculate(a, b, operation):
+
+    if operation == "+":
+        return a + b
+
+    elif operation == "−":
+        return a - b
+
+    elif operation == "×":
+        return a * b
+
+    elif operation == "÷":
+        return a / b
+
+
+# --------------------------------
+# 6. Handle button clicks
+# --------------------------------
+
+def press(key):
+
+    global first_number, operator, new_number
+
+    current = display.get()
+
+    # Clear everything
+    if key == "AC":
+
+        display.set("0")
+        history.set("")
+
+        first_number = None
+        operator = None
+        new_number = True
+
+        return
+
+    # Reset after an error
+    if current == "Error":
+
+        display.set("0")
+        history.set("")
+
+        first_number = None
+        operator = None
+        new_number = True
+
+        current = "0"
+
+    # Number buttons
+    if key.isdigit():
+
+        if new_number or current == "0":
+            display.set(key)
+            new_number = False
+
+        elif len(current) < 12:
+            display.set(current + key)
+
+    # Decimal button
+    elif key == ".":
+
+        if new_number:
+            display.set("0.")
+            new_number = False
+
+        elif "." not in current and len(current) < 12:
+            display.set(current + ".")
+
+    # Backspace button
+    elif key == "⌫":
+
+        if not new_number:
+            remaining = current[:-1]
+
+            if remaining in ["", "-"]:
+                remaining = "0"
+
+            display.set(remaining)
+
+    # Positive and negative
+    elif key == "+/−":
+
+        display.set(
+            format_number(-float(current))
+        )
+
+    # Percentage
+    elif key == "%":
+
+        display.set(
+            format_number(float(current) / 100)
+        )
+
+    # Mathematical operators
+    elif key in ["+", "−", "×", "÷"]:
+
+        try:
+
+            # Calculate pending operation first
+            if operator is not None and not new_number:
+
+                answer = calculate(
+                    first_number,
+                    float(current),
+                    operator
+                )
+
+                display.set(format_number(answer))
+
+            first_number = float(display.get())
+            operator = key
+            new_number = True
+
+            history.set(
+                display.get() + " " + operator
+            )
+
+        except (ValueError, ZeroDivisionError):
+            display.set("Error")
+            first_number = None
+            operator = None
+            new_number = True
+
+    # Equal button
+    elif key == "=":
+
+        if first_number is not None and operator is not None:
+
+            try:
+
+                second_number = float(current)
+
+                answer = calculate(
+                    first_number,
+                    second_number,
+                    operator
+                )
+
+                history.set(
+                    format_number(first_number)
+                    + " " + operator + " "
+                    + current
+                )
+
+                display.set(format_number(answer))
+
+            except (ValueError, ZeroDivisionError):
+                display.set("Error")
+
+            first_number = None
+            operator = None
+            new_number = True
+
+
+# --------------------------------
+# 7. Create the calculation display
+# --------------------------------
+
+history_label = tk.Label(
+    root,
+    textvariable=history,
+    font=("Arial", 16),
+    bg=BLACK,
+    fg="#8E8E93",
+    anchor="e"
+)
+
+history_label.pack(
+    fill="x",
+    padx=20,
+    pady=(75, 0)
+)
+
+display_label = tk.Label(
+    root,
+    textvariable=display,
+    font=("Arial", 34),
+    bg=BLACK,
+    fg=WHITE,
+    anchor="e"
+)
+
+display_label.pack(
+    fill="x",
+    padx=20,
+    pady=(5, 20)
+)
+
+
+# --------------------------------
+# 8. Create the buttons container
+# --------------------------------
+
+button_frame = tk.Frame(root, bg=BLACK)
+button_frame.pack()
+
+
+
+# Function to create circular button
+# Calculator button layout
+# genrate all buttons
+# run the program
